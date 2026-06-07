@@ -56,7 +56,7 @@ export default function App(){
             <button onClick={()=>writeContract({address:ADDR,abi:ABI,functionName:"subscribe",args:[BigInt(viewId)],value:plan.price})} disabled={!isConnected||busy} className="w-full py-3 bg-teal-500 text-black font-bold rounded-xl hover:bg-teal-400 disabled:opacity-40">{busy?"...":"Subscribe — "+formatEther(plan.price)+" USDC"}</button>}
           </div>}
           {mySubs&&mySubs.length>0&&<div className="space-y-2"><h2 className="text-xs text-gray-500 uppercase tracking-widest">My Subscriptions</h2>
-            {mySubs.map((s,i)=><div key={i} className={`flex justify-between items-center bg-gray-900 border rounded-xl px-4 py-3 ${s.expiresAt>BigInt(Date.now()/1000)?"border-teal-500/30":"border-gray-800 opacity-50"}`}><span className="text-sm">Plan #{s.planId.toString()}</span><span className={`text-xs font-semibold ${s.expiresAt>BigInt(Date.now()/1000)?"text-green-400":"text-gray-500"}`}>{s.expiresAt>BigInt(Date.now()/1000)?"Active":"Expired"}</span></div>)}
+            {mySubs.map((s,i)=><div key={i} className={`flex justify-between items-center bg-gray-900 border rounded-xl px-4 py-3 ${s.expiresAt>BigInt(Math.floor(Date.now()/1000))?"border-teal-500/30":"border-gray-800 opacity-50"}`}><span className="text-sm">Plan #{s.planId.toString()}</span><span className={`text-xs font-semibold ${s.expiresAt>BigInt(Math.floor(Date.now()/1000))?"text-green-400":"text-gray-500"}`}>{s.expiresAt>BigInt(Math.floor(Date.now()/1000))?"Active":"Expired"}</span></div>)}
           </div>}
         </div>}
       </main>
